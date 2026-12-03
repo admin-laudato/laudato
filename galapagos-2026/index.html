@@ -331,25 +331,34 @@ const annotPlugin={id:'annot',afterDraw(chart){
 Chart.register(annotPlugin);
 
 window.addEventListener('load',()=>{
-  /* Waterfall chart */
-  const wfLabels=['Saldo Ini.\nOrdinario','Saldo Ini.\nExtra','Ingreso\nOrdinario','Ingreso\nExtra','Egreso\nOrdinario','Egreso\nExtra','Saldo\nFinal'];
-  const wfRaw=[16.1,114.3,1772.2,209.0,-1769.4,-107.9,0];
-  const wfFinal=234.2;
-  let running=0;const wfBase=[],wfData=[],wfColors=[];
-  for(let i=0;i<wfRaw.length;i++){
-    if(i===wfRaw.length-1){wfBase.push(0);wfData.push(wfFinal);wfColors.push(G1);}
-    else{wfBase.push(Math.max(0,running));wfData.push(Math.abs(wfRaw[i]));wfColors.push(wfRaw[i]>=0?G2:'#c0392b');running+=wfRaw[i];}
-  }
+  /* Waterfall chart — 4 barras: Saldo Ini / Ingresos / Egresos / Saldo Final */
+  /* Cada barra separa Ordinario (oscuro) y Extraordinario (claro) apilados */
+  const wfLbl=['Saldo\nInicial','Ingresos','Egresos','Saldo\nFinal'];
+  const wfOrd=[16.1,1772.2,1769.4,234.2];   // ordinario
+  const wfExt=[114.3,209.0,107.9,0];         // extraordinario
+  // Bases para waterfall: cumulative position
+  // Saldo Ini base=0, top=130.4
+  // Ingresos base=130.4, top=2111.6
+  // Egresos base=234.2 (goes down from 2111.6), top=2111.5
+  // Saldo Final base=0, top=234.2
+  const wfB=[0,130.4,234.2,0];
+  const GY='#999',GYL='#ccc';
   new Chart(document.getElementById('cf'),{type:'bar',
-    data:{labels:wfLabels,datasets:[
-      {label:'Base',data:wfBase,backgroundColor:'transparent',borderWidth:0,barPercentage:.55},
-      {label:'Valor',data:wfData,backgroundColor:wfColors,borderWidth:0,borderRadius:3,barPercentage:.55}
+    data:{labels:wfLbl,datasets:[
+      {label:'_base',data:wfB,backgroundColor:'transparent',borderWidth:0,barPercentage:.5},
+      {label:'Ordinario',data:wfOrd,backgroundColor:[GY,G1,'#b03030',GY],borderWidth:0,borderRadius:{topLeft:0,topRight:0,bottomLeft:0,bottomRight:0},barPercentage:.5},
+      {label:'Extraordinario',data:wfExt,backgroundColor:[GYL,GL,'#e07070',GYL],borderWidth:0,borderRadius:3,barPercentage:.5}
     ]},
     options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},
-        tooltip:{callbacks:{label:c=>{if(c.datasetIndex===0)return '';const v=c.raw;return (wfRaw[c.dataIndex]<0?'-':'')+'$'+v.toFixed(1)+'M'}}}},
-      scales:{x:{stacked:true,ticks:{font:{size:7.5},maxRotation:0,autoSkip:false},grid:{display:false}},
-              y:{stacked:true,ticks:{callback:v=>'$'+v+'M',font:{size:8}},grid:{color:'#f0f0f0'}}}}});
+      plugins:{legend:{display:true,position:'bottom',labels:{font:{size:9},boxWidth:10,
+        filter:item=>item.text!=='_base',
+        generateLabels:()=>[
+          {text:'Ordinario',fillStyle:G1,strokeStyle:G1,lineWidth:0},
+          {text:'Extraordinario',fillStyle:GL,strokeStyle:GL,lineWidth:0}
+        ]}},
+        tooltip:{callbacks:{label:c=>{if(c.datasetIndex===0)return '';return c.dataset.label+': $'+c.raw.toFixed(1)+'M'}}}},
+      scales:{x:{stacked:true,ticks:{font:{size:9},maxRotation:0},grid:{display:false}},
+              y:{stacked:true,ticks:{callback:v=>'$'+(v/1).toFixed(0)+'M',font:{size:8}},grid:{color:'#f0f0f0'}}}}});
 
   /* Doughnut egresos */
   new Chart(document.getElementById('ct'),{type:'doughnut',
