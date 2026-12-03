@@ -148,12 +148,12 @@ html,body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#
     <ol class="olist">
       <li class="oi"><span class="onum">1</span><span>Constitución legal de la Asamblea</span></li>
       <li class="oi"><span class="onum">2</span><span>Designación de dos copropietarios para firmar el Acta</span></li>
-      <li class="oi"><span class="onum">3</span><span>Designación del Presidente de la Asamblea</span></li>
-      <li class="oi"><span class="onum">4</span><span>Aprobación de la Gestión y rendición de cuentas del período</span></li>
-      <li class="oi"><span class="onum">5</span><span>Estado de Juicios y/o Morosidad</span></li>
-      <li class="oi"><span class="onum">6</span><span>Aprobación de la continuidad de la Administración</span></li>
-      <li class="oi"><span class="onum">7</span><span>Análisis y aprobación del plan de obras del próximo período (plaza de juegos y gimnasio)</span></li>
-      <li class="oi"><span class="onum">8</span><span>Elección del Consejo de Propietarios</span></li>
+      <li class="oi"><span class="onum">3</span><span>Estado de Juicios y/o Morosidad</span></li>
+      <li class="oi"><span class="onum">4</span><span>Aprobación de la Gestión y rendición de cuentas período 2025/26</span></li>
+      <li class="oi"><span class="onum">5</span><span>Aprobación de la continuidad de la Administración</span></li>
+      <li class="oi"><span class="onum">6</span><span>Elección del Consejo de Administración</span></li>
+      <li class="oi"><span class="onum">7</span><span>Plan de Obras 2027:</span></li>
+      <li class="oi" style="padding-left:28px"><span class="onum" style="font-size:.85em">a</span><span>Puesta en valor plaza de juegos y sectores deportivos anexo SUM (Gimnasio. Calistenia)</span></li>
     </ol>
   </div>
 </div>
@@ -163,98 +163,54 @@ html,body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#
   <div class="shd"><div class="logo-wrap"><svg width="34" height="26" viewBox="0 0 310 230"><use href="#logo"/></svg><div class="logo-txt"><div class="l1">LAUDATO</div><div class="l2">Administración</div></div></div><div class="barrio">Galápagos</div><div class="qr-sm"><img src="https://api.qrserver.com/v1/create-qr-code/?size=88x88&data=https://admin-laudato.github.io/laudato/galapagos-2026/" alt="QR"><span>VER PPT</span></div></div>
   <div class="sbody">
     <div class="stitle">Resumen financiero del período</div>
-    <div class="kpis">
-      <div class="kpi"><div class="lbl">Ingresos totales</div><div class="val">$1.961,4M</div><div class="sub">$1.961.411.503</div></div>
-      <div class="kpi"><div class="lbl">Egresos totales</div><div class="val">$1.877,4M</div><div class="sub">$1.877.383.390</div></div>
-      <div class="kpi" style="border-left-color:#2a6a2a"><div class="lbl">Tenencias FCI al cierre</div><div class="val good">$205,1M</div><div class="sub">$205.148.003</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start">
+      <div>
+        <div class="chart-t" style="margin-bottom:4px">Flujo de fondos (Waterfall)</div>
+        <div class="cw" style="height:310px"><canvas id="cf"></canvas></div>
+      </div>
+      <div>
+        <div class="chart-t" style="margin-bottom:4px">Composición de egresos</div>
+        <div class="cw" style="height:310px"><canvas id="ct"></canvas></div>
+      </div>
     </div>
-    <div class="chart-t">Evolución de ingresos y egresos del período</div>
-    <div class="leg"><div class="li"><div class="ld" style="background:#4c7a37"></div>Ingresos</div><div class="li"><div class="ld" style="background:#c0392b"></div>Egresos</div></div>
-    <div class="cw" style="height:250px"><canvas id="cf"></canvas></div>
-    <p class="note">Los ingresos y egresos evolucionan en equilibrio a lo largo del período. En diciembre arrancó la expensa extraordinaria por SUM. Al cierre del período, la totalidad de los fondos (la expensa y medio extraordinaria aprobada anteriormente) están ahorrados y se encuentran disponibles para la obra del SUM.</p>
+    <p class="note">La morosidad se mantuvo controlada a lo largo del período, incluso durante los meses en que se exigieron expensas extraordinarias (SUM, bacheo, acuerdos).</p>
   </div>
 </div>
 
-<!-- S4 COMPOSICIÓN EGRESOS -->
+<!-- S4 COMPARATIVA EXPENSAS -->
 <div class="slide" id="s4">
-  <div class="shd"><div class="logo-wrap"><svg width="34" height="26" viewBox="0 0 310 230"><use href="#logo"/></svg><div class="logo-txt"><div class="l1">LAUDATO</div><div class="l2">Administración</div></div></div><div class="barrio">Galápagos</div><div class="qr-sm"><img src="https://api.qrserver.com/v1/create-qr-code/?size=88x88&data=https://admin-laudato.github.io/laudato/galapagos-2026/" alt="QR"><span>VER PPT</span></div></div>
-  <div class="sbody">
-    <div class="stitle">Composición de egresos del período</div>
-    <div style="max-width:420px;margin:0 auto">
-      <div class="cw" style="height:320px"><canvas id="ct"></canvas></div>
-    </div>
-    <p class="note">Acuerdos conciliatorios, reordenamiento SUM y bacheo son gastos de única vez que representaron un 9% del total de los gastos del período.</p>
-  </div>
-</div>
-
-<!-- S5 COMPARATIVA EXPENSAS -->
-<div class="slide" id="s5">
   <div class="shd"><div class="logo-wrap"><svg width="34" height="26" viewBox="0 0 310 230"><use href="#logo"/></svg><div class="logo-txt"><div class="l1">LAUDATO</div><div class="l2">Administración</div></div></div><div class="barrio">Galápagos</div><div class="qr-sm"><img src="https://api.qrserver.com/v1/create-qr-code/?size=88x88&data=https://admin-laudato.github.io/laudato/galapagos-2026/" alt="QR"><span>VER PPT</span></div></div>
   <div class="sbody">
     <div class="stitle">Comparativa expensas vs otros indicadores</div>
     <div class="rate-cards" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
-      <div class="rate-card highlight"><div class="rc-val">29,4%</div><div class="rc-lbl">Exp. Ordinarias</div></div>
-      <div class="rate-card" style="border-top-color:#b07828"><div class="rc-val" style="color:#b07828">8,7%</div><div class="rc-lbl">Gastos Única Vez</div></div>
+      <div class="rate-card highlight"><div class="rc-val">32,4%</div><div class="rc-lbl">Exp. Ordinarias</div></div>
+      <div class="rate-card" style="border-top-color:#b07828"><div class="rc-val" style="color:#b07828">5,7%</div><div class="rc-lbl">Exp. Extraordinarias</div></div>
       <div class="rate-card"><div class="rc-val">33,5%</div><div class="rc-lbl">Inflación IPC</div></div>
       <div class="rate-card warn"><div class="rc-val">37,1%</div><div class="rc-lbl">Edenor</div></div>
       <div class="rate-card"><div class="rc-val">23,6%</div><div class="rc-lbl">Seg. Paritaria</div></div>
     </div>
     <div class="cw" style="height:200px"><canvas id="cr"></canvas></div>
-    <p class="note">Seguridad y Sueldos (Costo Laboral) fueron el 55% de los egresos, mientras que la expensa ordinaria (29,4%) se mantuvo por debajo de la inflación del período (33,5%). Gastos por única vez corresponden al bacheo, reordenamiento de SUM y acuerdos conciliatorios.</p>
+    <p class="note">Seguridad y Sueldos (Costo Laboral) fueron el 55% de los egresos, mientras que la expensa ordinaria (32,4%) se mantuvo por debajo de la inflación del período (33,5%). El extraordinario corresponde al bacheo.</p>
   </div>
 </div>
 
-<!-- S6 MOROSIDAD -->
-<div class="slide" id="s6">
-  <div class="shd"><div class="logo-wrap"><svg width="34" height="26" viewBox="0 0 310 230"><use href="#logo"/></svg><div class="logo-txt"><div class="l1">LAUDATO</div><div class="l2">Administración</div></div></div><div class="barrio">Galápagos</div><div class="qr-sm"><img src="https://api.qrserver.com/v1/create-qr-code/?size=88x88&data=https://admin-laudato.github.io/laudato/galapagos-2026/" alt="QR"><span>VER PPT</span></div></div>
-  <div class="sbody">
-    <div class="stitle">Morosidad — Ratio sobre una expensa</div>
-    <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
-      <div class="kpi"><div class="lbl">Promedio del período</div><div class="val">37,6%</div><div class="sub">de una expensa mensual</div></div>
-      <div class="kpi" style="border-left-color:#2a6a2a"><div class="lbl">Mejor mes (Jul)</div><div class="val good">27%</div></div>
-      <div class="kpi" style="border-left-color:#b07828"><div class="lbl">Pico (Feb)</div><div class="val" style="color:#b07828">44%</div></div>
-    </div>
-    <div class="chart-t">Evolución mensual de morosidad (% de una expensa)</div>
-    <div class="cw" style="height:230px"><canvas id="cm"></canvas></div>
-    <p class="note">La morosidad se mantuvo controlada a lo largo del período, incluso durante los meses en que se exigieron expensas extraordinarias (SUM, bacheo, acuerdos). El ratio cerró en 31,5%, por debajo del promedio.</p>
-  </div>
-</div>
-
-<!-- S7 OBRAS Y MEJORAS -->
-<div class="slide" id="s7">
+<!-- S5 OBRAS Y MEJORAS -->
+<div class="slide" id="s5">
   <div class="shd"><div class="logo-wrap"><svg width="34" height="26" viewBox="0 0 310 230"><use href="#logo"/></svg><div class="logo-txt"><div class="l1">LAUDATO</div><div class="l2">Administración</div></div></div><div class="barrio">Galápagos</div><div class="qr-sm"><img src="https://api.qrserver.com/v1/create-qr-code/?size=88x88&data=https://admin-laudato.github.io/laudato/galapagos-2026/" alt="QR"><span>VER PPT</span></div></div>
   <div class="sbody">
     <div class="stitle">Obras y mejoras del período</div>
-    <div class="highlights">
-      <div class="hl-card"><span class="hl-icon">🛡️</span><span>Se sumaron <strong>64hs de 2da cabina de registración</strong> en la guardia, para acelerar el ingreso al barrio los fines de semana</span></div>
-      <div class="hl-card"><span class="hl-icon">🌳</span><span><strong>Plan de Paisajismo:</strong> poda de 48 fresnos y 40 plátanos, extracción de 35 árboles, plantación de 43 ejemplares nuevos</span></div>
-      <div class="hl-card"><span class="hl-icon">⚖️</span><span>Se cerraron <strong>acuerdos conciliatorios</strong> por reclamos judiciales</span></div>
-    </div>
     <div class="igrid">
       <div class="ii"><span class="inum">01</span><span>Puesta en valor integral sector pileta</span></div>
-      <div class="ii"><span class="inum">02</span><span>Obra de bacheo vial integral</span></div>
-      <div class="ii"><span class="inum">03</span><span>Colocación 420m concertina calle Corona Golf</span></div>
-      <div class="ii"><span class="inum">04</span><span>Servicio de guardavidas temporada (Dic–Mar)</span></div>
-      <div class="ii"><span class="inum">05</span><span>Poda de 48 fresnos americanos</span></div>
-      <div class="ii"><span class="inum">06</span><span>Poda formativa de 40 plátanos</span></div>
-      <div class="ii"><span class="inum">07</span><span>Renovación señalización vial — 14 carteles</span></div>
-      <div class="ii"><span class="inum">08</span><span>Reparación red cloacal troncales lotes 17 y 43</span></div>
-      <div class="ii"><span class="inum">09</span><span>Relevamiento técnico edificio Club House</span></div>
-      <div class="ii"><span class="inum">10</span><span>Reparación bomba cloacal</span></div>
-      <div class="ii"><span class="inum">11</span><span>Colocación 2 medidores de agua</span></div>
-      <div class="ii"><span class="inum">12</span><span>Monitor y TV para cámaras en acceso</span></div>
-      <div class="ii"><span class="inum">13</span><span>Resiembra canchas y espacios verdes</span></div>
-      <div class="ii"><span class="inum">14</span><span>Cerramiento sector volquetes estacionamiento</span></div>
-      <div class="ii"><span class="inum">15</span><span>Tobogán plaza de juegos + tablero de básquet</span></div>
-      <div class="ii"><span class="inum">16</span><span>Plantación de 30 olmos, 10 fresnos, 3 capalbas</span></div>
-      <div class="ii"><span class="inum">17</span><span>Extracción de 35 árboles con retiro</span></div>
-      <div class="ii"><span class="inum">18</span><span>Reordenamiento SUM — confección planos municipales</span></div>
+      <div class="ii"><span class="inum">02</span><span>Colocación 420m concertina calle Corona Golf</span></div>
+      <div class="ii"><span class="inum">03</span><span>Renovación señalización vial — 14 carteles</span></div>
+      <div class="ii"><span class="inum">04</span><span>Reparación bomba cloacal</span></div>
+      <div class="ii"><span class="inum">05</span><span>Cerramiento sector volquetes estacionamiento</span></div>
     </div>
   </div>
 </div>
 
-<!-- S8 PLAN DE OBRAS -->
-<div class="slide" id="s8">
+<!-- S6 PLAN DE OBRAS -->
+<div class="slide" id="s6">
   <div class="shd"><div class="logo-wrap"><svg width="34" height="26" viewBox="0 0 310 230"><use href="#logo"/></svg><div class="logo-txt"><div class="l1">LAUDATO</div><div class="l2">Administración</div></div></div><div class="barrio">Galápagos</div><div class="qr-sm"><img src="https://api.qrserver.com/v1/create-qr-code/?size=88x88&data=https://admin-laudato.github.io/laudato/galapagos-2026/" alt="QR"><span>VER PPT</span></div></div>
   <div class="sbody">
     <div class="stitle">Plan de obras — Plaza Principal + Hamacas sector House + Reacomodación plaza actual sector Anexo</div>
@@ -283,8 +239,8 @@ html,body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#
   </div>
 </div>
 
-<!-- S9 PLAN DE OBRAS - GIMNASIO -->
-<div class="slide" id="s9">
+<!-- S7 PLAN DE OBRAS - GIMNASIO -->
+<div class="slide" id="s7">
   <div class="shd"><div class="logo-wrap"><svg width="34" height="26" viewBox="0 0 310 230"><use href="#logo"/></svg><div class="logo-txt"><div class="l1">LAUDATO</div><div class="l2">Administración</div></div></div><div class="barrio">Galápagos</div><div class="qr-sm"><img src="https://api.qrserver.com/v1/create-qr-code/?size=88x88&data=https://admin-laudato.github.io/laudato/galapagos-2026/" alt="QR"><span>VER PPT</span></div></div>
   <div class="sbody">
     <div class="stitle">Plan de obras — Gimnasio</div>
@@ -319,8 +275,8 @@ html,body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#
   </div>
 </div>
 
-<!-- S10 VOTACIÓN GESTIÓN -->
-<div class="slide" id="s10">
+<!-- S8 VOTACIÓN GESTIÓN -->
+<div class="slide" id="s8">
   <div class="shd"><div class="logo-wrap"><svg width="34" height="26" viewBox="0 0 310 230"><use href="#logo"/></svg><div class="logo-txt"><div class="l1">LAUDATO</div><div class="l2">Administración</div></div></div><div class="barrio">Galápagos</div><div class="qr-sm"><img src="https://api.qrserver.com/v1/create-qr-code/?size=88x88&data=https://admin-laudato.github.io/laudato/galapagos-2026/" alt="QR"><span>VER PPT</span></div></div>
   <div class="sbody">
     <div class="vbox">
@@ -329,13 +285,13 @@ html,body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#
       <div class="vrow"><div class="vq"><span class="vletter">b)</span><span>Aprobación de la continuidad de la Administración</span></div></div>
       <div class="vrow" style="margin-bottom:4px"><div class="vq"><span class="vletter">c)</span><span>Plan de obras — Opciones a votar:</span></div></div>
       <div class="vrow" style="padding-left:28px;font-size:.88em"><div class="vq"><span class="vletter">1.</span><span>Plaza — 4 cuotas del 12% de expensa</span></div></div>
-      <div class="vrow" style="padding-left:28px;font-size:.88em"><div class="vq"><span class="vletter">2.</span><span>Plaza + Gimnasio — 6 cuotas del 10% de expensa</span></div></div>
+      <div class="vrow" style="padding-left:28px;font-size:.88em"><div class="vq"><span class="vletter">2.</span><span>Gimnasio — 2 cuotas del 6% de expensa</span></div></div>
     </div>
   </div>
 </div>
 
-<!-- S11 CIERRE -->
-<div class="slide" id="s11">
+<!-- S9 CIERRE -->
+<div class="slide" id="s9">
   <div class="shd"><div></div><div class="barrio">Galápagos</div></div>
   <div class="cover">
     <svg width="90" height="68" viewBox="0 0 310 230" style="margin-bottom:18px"><use href="#logo"/></svg>
@@ -375,18 +331,25 @@ const annotPlugin={id:'annot',afterDraw(chart){
 Chart.register(annotPlugin);
 
 window.addEventListener('load',()=>{
-  /* Flujo mensual */
-  new Chart(document.getElementById('cf'),{type:'line',
-    data:{labels:M,datasets:[
-      {label:'Ingresos',data:ING,borderColor:G2,backgroundColor:G2+'28',fill:true,tension:.3,pointRadius:3,borderWidth:2},
-      {label:'Egresos',data:EGR,borderColor:'#c0392b',backgroundColor:'#c0392b28',fill:true,tension:.3,pointRadius:3,borderWidth:2}
+  /* Waterfall chart */
+  const wfLabels=['Saldo Ini.\nOrdinario','Saldo Ini.\nExtra','Ingreso\nOrdinario','Ingreso\nExtra','Egreso\nOrdinario','Egreso\nExtra','Saldo\nFinal'];
+  const wfRaw=[16.1,114.3,1772.2,209.0,-1769.4,-107.9,0];
+  const wfFinal=234.2;
+  let running=0;const wfBase=[],wfData=[],wfColors=[];
+  for(let i=0;i<wfRaw.length;i++){
+    if(i===wfRaw.length-1){wfBase.push(0);wfData.push(wfFinal);wfColors.push(G1);}
+    else{wfBase.push(Math.max(0,running));wfData.push(Math.abs(wfRaw[i]));wfColors.push(wfRaw[i]>=0?G2:'#c0392b');running+=wfRaw[i];}
+  }
+  new Chart(document.getElementById('cf'),{type:'bar',
+    data:{labels:wfLabels,datasets:[
+      {label:'Base',data:wfBase,backgroundColor:'transparent',borderWidth:0,barPercentage:.55},
+      {label:'Valor',data:wfData,backgroundColor:wfColors,borderWidth:0,borderRadius:3,barPercentage:.55}
     ]},
     options:{responsive:true,maintainAspectRatio:false,
-      _annot:[{index:2,label:'Inicio bacheo'},{index:3,label:'Inicio exp. extra SUM'}],
-      layout:{padding:{top:6}},
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': $'+(c.raw/1e6).toFixed(1)+'M'}}},
-      scales:{y:{ticks:{callback:v=>'$'+(v/1e6).toFixed(0)+'M',font:{size:9}},grid:{color:'#f0f0f0'}},
-               x:{ticks:{font:{size:10}},grid:{display:false}}}}});
+      plugins:{legend:{display:false},
+        tooltip:{callbacks:{label:c=>{if(c.datasetIndex===0)return '';const v=c.raw;return (wfRaw[c.dataIndex]<0?'-':'')+'$'+v.toFixed(1)+'M'}}}},
+      scales:{x:{stacked:true,ticks:{font:{size:7.5},maxRotation:0,autoSkip:false},grid:{display:false}},
+              y:{stacked:true,ticks:{callback:v=>'$'+v+'M',font:{size:8}},grid:{color:'#f0f0f0'}}}}});
 
   /* Doughnut egresos */
   new Chart(document.getElementById('ct'),{type:'doughnut',
@@ -401,36 +364,27 @@ window.addEventListener('load',()=>{
   new Chart(document.getElementById('cr'),{type:'bar',
     data:{labels:['Expensas','Inflación IPC','Edenor','Seg. Paritaria'],
       datasets:[
-        {label:'Ordinarias',data:[29.4,0,0,0],backgroundColor:G1,borderWidth:0},
-        {label:'Extraordinarias',data:[8.7,0,0,0],backgroundColor:AM,borderWidth:0},
+        {label:'Ordinarias',data:[32.4,0,0,0],backgroundColor:G1,borderWidth:0},
+        {label:'Extraordinarias',data:[5.7,0,0,0],backgroundColor:AM,borderWidth:0},
         {label:'Indicador',data:[0,33.5,37.1,23.6],backgroundColor:[,BL,'#c0392b',G2],borderWidth:0}
       ]},
     options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',barThickness:30,
       plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10},boxWidth:10,
         generateLabels:()=>[
-          {text:'Exp. Ordinarias (29,4%)',fillStyle:G1,strokeStyle:G1,lineWidth:0},
-          {text:'Gastos Única Vez (8,7%)',fillStyle:AM,strokeStyle:AM,lineWidth:0}
+          {text:'Exp. Ordinarias (32,4%)',fillStyle:G1,strokeStyle:G1,lineWidth:0},
+          {text:'Exp. Extraordinarias (5,7%)',fillStyle:AM,strokeStyle:AM,lineWidth:0}
         ]}},
         tooltip:{callbacks:{label:c=>{if(!c.raw)return '';
           if(c.datasetIndex===0)return 'Exp. Ordinarias: '+c.raw+'%';
-          if(c.datasetIndex===1)return 'Gastos Única Vez: '+c.raw+'%';
+          if(c.datasetIndex===1)return 'Exp. Extraordinarias: '+c.raw+'%';
           return c.label+': '+c.raw+'%'}}}},
       scales:{x:{stacked:true,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'#f0f0f0'},max:45},
                y:{stacked:true,ticks:{font:{size:11,weight:'bold'}},grid:{display:false}}}}});
 
-  /* Morosidad bar chart comparativo */
-  new Chart(document.getElementById('cm'),{type:'bar',
-    data:{labels:M,datasets:[
-      {data:[38,38,38,32,40,44,38,44,40,41,27,32],backgroundColor:G2,borderRadius:4,borderWidth:0}
-    ]},
-    options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},
-        tooltip:{callbacks:{label:c=>c.raw+'%'}}},
-      scales:{y:{ticks:{callback:v=>v+'%',font:{size:9}},grid:{color:'#f0f0f0'},min:0,max:55},
-               x:{ticks:{font:{size:10}},grid:{display:false}}}}});
+
 });
 
-let cur=1;const tot=11;
+let cur=1;const tot=9;
 function upd(){
   document.getElementById('ctr').textContent=cur+' / '+tot;
   document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i+1===cur));
