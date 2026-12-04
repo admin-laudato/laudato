@@ -165,7 +165,7 @@ html,body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#
     <div class="stitle">Resumen financiero del período</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start">
       <div>
-        <div class="chart-t" style="margin-bottom:4px">Flujo de fondos (Waterfall)</div>
+        <div class="chart-t" style="margin-bottom:4px">Flujo de fondos</div>
         <div class="cw" style="height:310px"><canvas id="cf"></canvas></div>
       </div>
       <div>
@@ -331,24 +331,47 @@ const annotPlugin={id:'annot',afterDraw(chart){
 Chart.register(annotPlugin);
 
 window.addEventListener('load',()=>{
-  /* Waterfall chart — 4 barras: Saldo Ini / Ingresos / Egresos / Saldo Final */
-  /* Cada barra separa Ordinario (oscuro) y Extraordinario (claro) apilados */
-  const wfLbl=['Saldo\nInicial','Ingresos','Egresos','Saldo\nFinal'];
-  const wfOrd=[16.1,1772.2,1769.4,234.2];   // ordinario
-  const wfExt=[114.3,209.0,107.9,0];         // extraordinario
-  // Bases para waterfall: cumulative position
-  // Saldo Ini base=0, top=130.4
-  // Ingresos base=130.4, top=2111.6
-  // Egresos base=234.2 (goes down from 2111.6), top=2111.5
-  // Saldo Final base=0, top=234.2
+  /* Waterfall chart — 4 barras con data labels */
+  const wfLbl=['Saldo Inicial','Ingresos','Egresos','Saldo Final'];
+  const wfOrd=[16.1,1772.2,1769.4,234.2];
+  const wfExt=[114.3,209.0,107.9,0];
   const wfB=[0,130.4,234.2,0];
   const GY='#999',GYL='#ccc';
+  const fmt=v=>v>=1000?'$'+Math.round(v)+'M':v>=100?'$'+Math.round(v)+'M':'$'+Math.round(v)+'M';
+  const wfDL={id:'wfDL',afterDatasetsDraw(chart){
+    const {ctx}=chart;
+    [1,2].forEach(di=>{
+      const meta=chart.getDatasetMeta(di);
+      meta.data.forEach((bar,i)=>{
+        const v=chart.data.datasets[di].data[i];
+        if(!v||v===0)return;
+        const {x,y,width,height,base}=bar.getProps(['x','y','width','height','base']);
+        const barH=Math.abs(base-y);
+        const label=fmt(v);
+        ctx.save();
+        ctx.font='600 8px system-ui';
+        ctx.textAlign='center';
+        ctx.textBaseline='middle';
+        const cy=(y+base)/2;
+        // If bar segment is tall enough, put label inside in white; otherwise put it outside
+        if(barH>16){
+          ctx.fillStyle='#fff';
+          ctx.fillText(label,x,cy);
+        } else if(barH>6){
+          ctx.fillStyle='#555';
+          ctx.fillText(label,x,y-6);
+        }
+        ctx.restore();
+      });
+    });
+  }};
   new Chart(document.getElementById('cf'),{type:'bar',
     data:{labels:wfLbl,datasets:[
-      {label:'_base',data:wfB,backgroundColor:'transparent',borderWidth:0,barPercentage:.5},
-      {label:'Ordinario',data:wfOrd,backgroundColor:[GY,G1,'#b03030',GY],borderWidth:0,borderRadius:{topLeft:0,topRight:0,bottomLeft:0,bottomRight:0},barPercentage:.5},
-      {label:'Extraordinario',data:wfExt,backgroundColor:[GYL,GL,'#e07070',GYL],borderWidth:0,borderRadius:3,barPercentage:.5}
+      {label:'_base',data:wfB,backgroundColor:'transparent',borderWidth:0,barPercentage:.55},
+      {label:'Ordinario',data:wfOrd,backgroundColor:[GY,G1,'#b03030',GY],borderWidth:0,borderRadius:0,barPercentage:.55},
+      {label:'Extraordinario',data:wfExt,backgroundColor:[GYL,GL,'#e07070',GYL],borderWidth:0,borderRadius:3,barPercentage:.55}
     ]},
+    plugins:[wfDL],
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:{display:true,position:'bottom',labels:{font:{size:9},boxWidth:10,
         filter:item=>item.text!=='_base',
